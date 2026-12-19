@@ -10,6 +10,7 @@ import {
   Link2,
   Menu,
   Puzzle,
+  Radio,
   RefreshCw,
   ShieldCheck,
   Sparkles,
@@ -29,6 +30,7 @@ import { Modal } from './components/Modal';
 import { MoveList } from './components/MoveList';
 import { PlayerBar } from './components/PlayerBar';
 import { TrainingPanel } from './components/TrainingPanel';
+import { LiveCoachPanel } from './components/LiveCoachPanel';
 import { buildCoachNote, quickPositionTip } from './lib/coach';
 import { fetchArchive, fetchChessComPlayer, formatTimeControl } from './lib/chesscom';
 import { evalToWhitePercent, fallbackAnalysis, formatEval, StockfishService } from './lib/engine';
@@ -364,6 +366,7 @@ export default function App() {
   const navItems = [
     { id: 'review', label: 'Game review', icon: BookOpen, action: () => setView('review') },
     { id: 'training', label: 'Puzzles from games', icon: Puzzle, action: () => setView('training') },
+    { id: 'live', label: 'Live coach', icon: Radio, action: () => setView('live') },
     { id: 'practice', label: 'Practice vs Sage', icon: Swords, action: () => setView('practice') },
     { id: 'library', label: 'Game library', icon: Library, action: () => setLibraryOpen(true), badge: games.length || undefined },
   ];
@@ -421,7 +424,7 @@ export default function App() {
         <header className="topbar">
           <div className="topbar__left">
             <button className="icon-button mobile-menu" onClick={() => setMobileNavOpen(true)}><Menu size={20} /></button>
-            <span className="topbar__crumb">Workspace</span><ChevronRight size={13} /><strong>{view === 'review' ? 'Game review' : view === 'training' ? 'Puzzles from your games' : 'Training room'}</strong>
+            <span className="topbar__crumb">Workspace</span><ChevronRight size={13} /><strong>{view === 'review' ? 'Game review' : view === 'training' ? 'Puzzles from your games' : view === 'live' ? 'Live coach' : 'Training room'}</strong>
           </div>
           <div className="topbar__right">
             <span className="engine-status"><i className={engineReady ? 'status-dot status-dot--ready' : 'status-dot'} /><Zap size={13} /> Stockfish {engineReady ? 'ready' : 'loading'}</span>
@@ -432,6 +435,8 @@ export default function App() {
         <div className="page-content">
           {view === 'training' ? (
             <TrainingPanel games={games} username={username} onToast={showToast} />
+          ) : view === 'live' ? (
+            <LiveCoachPanel onToast={showToast} />
           ) : view === 'review' ? (
             <>
               <section className="game-heading">
