@@ -13,6 +13,7 @@ Great Sage imports completed games from a public Chess.com profile, puts them on
 - **Stockfish 19 coaching** — run a local WASM engine for the best move, evaluation, principal variations, and a board arrow.
 - **Opponent-plan explanations** — turn the engine's likely reply into a readable explanation of captures, checks, development, space, and king safety.
 - **Puzzles from your games** — the Sage Brain, Great Sage's own TypeScript chess layer, replays your games, finds the moments where a stronger move existed, and turns them into puzzles with a three-step hint ladder (idea, piece, square) and plain-language explanations.
+- **Live coach** — mirror the moves of a real match you are playing elsewhere and get on-demand advice from the Sage Brain: strongest idea, hanging-piece warnings, material balance, and PGN export for a post-mortem review.
 - **Practice vs Sage** — play White or Black against three strength settings, request hints, and flip the board at any time.
 - **Private by default** — engine analysis runs in your browser. Imported games are kept in memory and only the username is stored in `localStorage`.
 - **Responsive interface** — desktop sidebar, tablet rail, and mobile navigation.
@@ -74,15 +75,16 @@ Only completed game archives are used. Chess.com availability and browser cross-
 
 ```text
 src/
-  components/       Board, coach, puzzles, dialogs, move list, player bars
+  components/       Board, coach, puzzles, live coach, dialogs, move list, player bars
   lib/
     chesscom.ts     Chess.com API client and normalization
     coach.ts        Position-aware natural-language coaching
     engine.ts       Stockfish worker lifecycle and UCI parsing
+    livecoach.ts    On-demand live-match advice and PGN export
     puzzles.ts      Turns game moments into hint-laddered puzzles
     review.ts       PGN-to-board timeline conversion
     sagebrain.ts    Custom lightweight eval and search for guided training
-  App.tsx           Review, training, and practice workspaces
+  App.tsx           Review, training, live coaching, and practice workspaces
   styles.css        Responsive visual system
 scripts/
   copy-engine.mjs   Copies the WASM engine before dev/build

@@ -1,7 +1,7 @@
 import type { Move } from 'chess.js';
 
 export type Color = 'w' | 'b';
-export type AppView = 'review' | 'training' | 'practice';
+export type AppView = 'review' | 'training' | 'live' | 'practice';
 
 export interface ChessComPlayer {
   username: string;
